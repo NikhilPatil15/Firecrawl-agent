@@ -44,11 +44,13 @@ export default function StreamdownBlock({
 
   // Strip markdown bold/italic markers — Streamdown doesn't render them, and
   // they show as literal ** __ asterisks in the UI.
+  // Only strip real emphasis: marker must hug non-space text and not sit inside
+  // a word, so "4.5*", "boAt_Airdopes_141" URLs and "WH_CH520_B" survive.
   cleaned = cleaned
-    .replace(/\*\*(.+?)\*\*/g, "$1")
-    .replace(/__(.+?)__/g, "$1")
-    .replace(/\*(.+?)\*/g, "$1")
-    .replace(/_(.+?)_/g, "$1");
+    .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, "$1")
+    .replace(/(?<!\w)__(?=\S)(.+?)(?<=\S)__(?!\w)/g, "$1")
+    .replace(/(?<![\w*])\*(?=\S)([^*\n]+?)(?<=\S)\*(?![\w*])/g, "$1")
+    .replace(/(?<!\w)_(?=\S)([^_\n]+?)(?<=\S)_(?!\w)/g, "$1");
 
   cleaned = cleaned
     .replace(/\bFirecrawl\b/gi, "")

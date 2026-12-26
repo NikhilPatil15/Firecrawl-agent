@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { cn } from "@/utils/cn";
+import StreamdownBlock from "@/components/shared/streamdown-block";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -717,10 +718,8 @@ export function ProductCards({ data, onViewJson, onSelect }: ProductCardsProps) 
     <div className="flex flex-col gap-14">
       {/* Summary narrative from formatOutput data — split on double-newline for paragraphs */}
       {summary && (
-        <div className="flex flex-col gap-8">
-          {summary.split(/\n\n+/).filter(Boolean).map((para, i) => (
-            <p key={i} className="text-body-medium text-black-alpha-64 leading-relaxed">{para}</p>
-          ))}
+        <div className="text-body-medium text-black-alpha-64 leading-relaxed [&_p]:my-8 [&_ul]:my-8 [&_ol]:my-8 [&_li]:my-4">
+          <StreamdownBlock>{summary}</StreamdownBlock>
         </div>
       )}
 
